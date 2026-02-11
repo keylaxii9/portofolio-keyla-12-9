@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keyla Meilana - Atlet Renang Juara Nasional. Portofolio dan profil lengkap.">
+  <meta name="keywords" content="Keyla Meilana, atlet renang, juara nasional, Festival Aquatik Indonesia">
+  <meta name="author" content="Keyla Meilana">
+  <title>Keyla Meilana | Atlet Renang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #FDF8F3;
+      --bg-secondary: #FFFFFF;
+      --text-primary: #4A3728;
+      --accent-gold: #C9A227;
+      --accent-warm: #8B6914;
+    }
+    
+    .dark {
+      --bg-primary: #1A1612;
+      --bg-secondary: #2D2520;
+      --text-primary: #F5E6D3;
+      --accent-gold: #D4AF37;
+      --accent-warm: #E6C547;
+    }
+    
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .font-body {
+      font-family: 'Lora', serif;
+    }
+    
+    .bg-primary {
+      background-color: var(--bg-primary);
+    }
+    
+    .bg-secondary {
+      background-color: var(--bg-secondary);
+    }
+    
+    .text-main {
+      color: var(--text-primary);
+    }
+    
+    .text-gold {
+      color: var(--accent-gold);
+    }
+    
+    .bg-gold {
+      background-color: var(--accent-gold);
+    }
+    
+    .border-gold {
+      border-color: var(--accent-gold);
+    }
+    
+    .hover-gold:hover {
+      color: var(--accent-warm);
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes swim {
+      0% { transform: translateX(0) rotate(-5deg); }
+      25% { transform: translateX(10px) rotate(5deg); }
+      50% { transform: translateX(20px) rotate(-5deg); }
+      75% { transform: translateX(10px) rotate(5deg); }
+      100% { transform: translateX(0) rotate(-5deg); }
+    }
+    
+    @keyframes wave {
+      0%, 100% { d: path("M0,50 Q150,30 300,50 T600,50 T900,50 T1200,50 V100 H0 Z"); }
+      50% { d: path("M0,50 Q150,70 300,50 T600,50 T900,50 T1200,50 V100 H0 Z"); }
+    }
+    
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.4); }
+      50% { box-shadow: 0 0 0 15px rgba(201, 162, 39, 0); }
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .animate-swim {
+      animation: swim 4s ease-in-out infinite;
+    }
+    
+    .animate-fade-in {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-slide-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+    
+    .animate-pulse-gold {
+      animation: pulse-gold 2s ease-in-out infinite;
+    }
+    
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .scroll-animate.visible {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-warm));
+      border-radius: 9999px;
+      height: 100%;
+      transition: width 1.5s ease-out;
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(74, 55, 40, 0.15);
+    }
+    
+    .sidebar-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .sidebar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+    
+    .sidebar-link:hover::after {
+      width: 100%;
+    }
+    
+    .chatbot-bubble {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+    
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .gold-gradient {
+      background: linear-gradient(135deg, #C9A227 0%, #E6C547 50%, #C9A227 100%);
+    }
+    
+    .water-effect {
+      background: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, transparent 100%);
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-gold);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-warm);
+    }
+    
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="h-full bg-primary font-body text-main overflow-x-hidden">
+  
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-secondary shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a href="#home" class="font-display text-2xl font-bold text-gold">
+          <span class="flex items-center gap-2">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 18C10 14 14 12 16 12C18 12 22 14 24 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="14" r="2" fill="currentColor"/>
+              <circle cx="20" cy="14" r="2" fill="currentColor"/>
+            </svg>
+            KM
+          </span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="sidebar-link hover-gold font-medium">Beranda</a>
+          <a href="#about" class="sidebar-link hover-gold font-medium">Tentang</a>
+          <a href="#portfolio" class="sidebar-link hover-gold font-medium">Portofolio</a>
+          <a href="#skills" class="sidebar-link hover-gold font-medium">Kemampuan</a>
+          <a href="#contact" class="sidebar-link hover-gold font-medium">Kontak</a>
+          
+          <!-- Dark Mode Toggle -->
+          <button id="darkModeToggle" class="p-2 rounded-full bg-primary hover:bg-gold hover:text-white transition-all duration-300" aria-label="Toggle dark mode">
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-primary transition-colors" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Mobile Sidebar -->
+  <div id="mobileSidebar" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-secondary shadow-xl z-50 md:hidden">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-8">
+        <span class="font-display text-xl font-bold text-gold">Menu</span>
+        <button id="closeSidebar" class="p-2 hover:bg-primary rounded-lg" aria-label="Close menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="space-y-4">
+        <a href="#home" class="block py-2 px-4 rounded-lg hover:bg-primary hover-gold font-medium">Beranda</a>
+        <a href="#about" class="block py-2 px-4 rounded-lg hover:bg-primary hover-gold font-medium">Tentang</a>
+        <a href="#portfolio" class="block py-2 px-4 rounded-lg hover:bg-primary hover-gold font-medium">Portofolio</a>
+        <a href="#skills" class="block py-2 px-4 rounded-lg hover:bg-primary hover-gold font-medium">Kemampuan</a>
+        <a href="#contact" class="block py-2 px-4 rounded-lg hover:bg-primary hover-gold font-medium">Kontak</a>
+      </nav>
+      <div class="mt-8 pt-8 border-t border-gold/20">
+        <button id="darkModeToggleMobile" class="flex items-center gap-3 w-full py-2 px-4 rounded-lg hover:bg-primary" aria-label="Toggle dark mode mobile">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+          </svg>
+          <span>Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+  
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 water-effect"></div>
+    
+    <!-- Wave Animation -->
+    <svg class="absolute bottom-0 left-0 w-full h-32" viewBox="0 0 1200 100" preserveAspectRatio="none">
+      <path class="text-gold opacity-20" fill="currentColor">
+        <animate attributeName="d" 
+          dur="8s" 
+          repeatCount="indefinite"
+          values="M0,50 Q150,30 300,50 T600,50 T900,50 T1200,50 V100 H0 Z;
+                  M0,50 Q150,70 300,50 T600,50 T900,50 T1200,50 V100 H0 Z;
+                  M0,50 Q150,30 300,50 T600,50 T900,50 T1200,50 V100 H0 Z"/>
+      </path>
+    </svg>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Text Content -->
+        <div class="text-center lg:text-left animate-fade-in">
+          <p class="text-gold font-medium tracking-widest uppercase mb-4">Selamat Datang</p>
+          <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            Festival Aquatik<br/>
+            <span class="text-gold">Indonesia</span>
+          </h1>
+          <p class="text-lg opacity-80 mb-8 max-w-lg mx-auto lg:mx-0">
+            Merayakan prestasi dan dedikasi dalam dunia renang Indonesia
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#about" class="inline-flex items-center justify-center px-8 py-3 bg-gold text-white font-medium rounded-full hover:opacity-90 transition-opacity animate-pulse-gold">
+              Kenali Saya
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </a>
+            <a href="#portfolio" class="inline-flex items-center justify-center px-8 py-3 border-2 border-gold text-gold font-medium rounded-full hover:bg-gold hover:text-white transition-all">
+              Lihat Portofolio
+            </a>
+          </div>
+        </div>
+        
+        <!-- Swimming Illustration -->
+        <div class="relative flex justify-center animate-slide-left">
+          <div class="relative w-80 h-80 sm:w-96 sm:h-96">
+            <!-- Water Circle Background -->
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-400/20 to-cyan-300/20 animate-float"></div>
+            
+            <!-- Swimmer SVG -->
+            <svg class="absolute inset-0 w-full h-full animate-swim" viewBox="0 0 200 200" fill="none">
+              <!-- Water ripples -->
+              <ellipse cx="100" cy="140" rx="60" ry="15" class="text-gold opacity-30" fill="currentColor">
+                <animate attributeName="rx" values="60;70;60" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.3;0.1;0.3" dur="2s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="100" cy="140" rx="40" ry="10" class="text-gold opacity-20" fill="currentColor">
+                <animate attributeName="rx" values="40;50;40" dur="1.5s" repeatCount="indefinite"/>
+              </ellipse>
+              
+              <!-- Swimming figure -->
+              <g transform="translate(50, 60)">
+                <!-- Body -->
+                <ellipse cx="50" cy="50" rx="35" ry="15" fill="#C9A227" transform="rotate(-10 50 50)"/>
+                <!-- Head -->
+                <circle cx="90" cy="40" r="15" fill="#E6C547"/>
+                <!-- Swimming cap -->
+                <path d="M78 30 Q90 20 102 30 Q95 35 85 35 Q78 35 78 30" fill="#4A3728"/>
+                <!-- Goggles -->
+                <ellipse cx="92" cy="38" rx="6" ry="4" fill="#2D2520"/>
+                <ellipse cx="85" cy="40" rx="6" ry="4" fill="#2D2520"/>
+                <line x1="87" y1="38" x2="90" y2="38" stroke="#2D2520" stroke-width="2"/>
+                <!-- Leading arm (freestyle) -->
+                <path d="M80 45 Q60 30 35 35" stroke="#E6C547" stroke-width="8" stroke-linecap="round" fill="none">
+                  <animate attributeName="d" 
+                    values="M80 45 Q60 30 35 35;M80 45 Q65 25 40 40;M80 45 Q60 30 35 35" 
+                    dur="1s" repeatCount="indefinite"/>
+                </path>
+                <!-- Trailing arm -->
+                <path d="M30 50 Q10 70 0 55" stroke="#E6C547" stroke-width="8" stroke-linecap="round" fill="none">
+                  <animate attributeName="d" 
+                    values="M30 50 Q10 70 0 55;M30 50 Q15 60 5 65;M30 50 Q10 70 0 55" 
+                    dur="1s" repeatCount="indefinite"/>
+                </path>
+                <!-- Legs -->
+                <path d="M20 55 Q10 65 5 80" stroke="#E6C547" stroke-width="6" stroke-linecap="round" fill="none">
+                  <animate attributeName="d" 
+                    values="M20 55 Q10 65 5 80;M20 55 Q15 70 10 75;M20 55 Q10 65 5 80" 
+                    dur="0.5s" repeatCount="indefinite"/>
+                </path>
+                <path d="M25 58 Q15 68 10 82" stroke="#E6C547" stroke-width="6" stroke-linecap="round" fill="none">
+                  <animate attributeName="d" 
+                    values="M25 58 Q15 68 10 82;M25 58 Q18 60 15 70;M25 58 Q15 68 10 82" 
+                    dur="0.5s" repeatCount="indefinite" begin="0.25s"/>
+                </path>
+                <!-- Water splashes -->
+                <g class="text-gold opacity-60">
+                  <circle cx="0" cy="55" r="3" fill="currentColor">
+                    <animate attributeName="cy" values="55;45;55" dur="0.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.6;0;0.6" dur="0.5s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle cx="38" cy="35" r="2" fill="currentColor">
+                    <animate attributeName="cy" values="35;25;35" dur="0.5s" repeatCount="indefinite" begin="0.2s"/>
+                    <animate attributeName="opacity" values="0.6;0;0.6" dur="0.5s" repeatCount="indefinite" begin="0.2s"/>
+                  </circle>
+                </g>
+              </g>
+            </svg>
+            
+            <!-- Decorative bubbles -->
+            <div class="absolute top-10 right-10 w-4 h-4 rounded-full bg-gold/30 animate-float" style="animation-delay: 0.5s;"></div>
+            <div class="absolute top-20 left-10 w-3 h-3 rounded-full bg-gold/20 animate-float" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 right-20 w-5 h-5 rounded-full bg-gold/25 animate-float" style="animation-delay: 1.5s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </section>
+  
+  <!-- Counter Section -->
+  <section class="py-16 bg-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center scroll-animate">
+          <div class="counter-number font-display text-4xl sm:text-5xl font-bold text-gold" data-target="5">0</div>
+          <p class="mt-2 text-sm opacity-70">Kejuaraan</p>
+        </div>
+        <div class="text-center scroll-animate" style="animation-delay: 0.1s;">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-gold">🏅</div>
+          <p class="mt-2 text-sm opacity-70">Juara Umum</p>
+        </div>
+        <div class="text-center scroll-animate" style="animation-delay: 0.2s;">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-gold">🏊</div>
+          <p class="mt-2 text-sm opacity-70">Gaya Bebas</p>
+        </div>
+        <div class="text-center scroll-animate" style="animation-delay: 0.3s;">
+          <div class="font-display text-4xl sm:text-5xl font-bold text-gold">🌊</div>
+          <p class="mt-2 text-sm opacity-70">Gaya Punggung</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-animate">
+        <p class="text-gold font-medium tracking-widest uppercase mb-4">Tentang Saya</p>
+        <h2 id="profileName" class="font-display text-3xl sm:text-4xl font-bold">Keyla Meilana</h2>
+        <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Profile Card -->
+        <div class="scroll-animate">
+          <div class="bg-secondary rounded-2xl p-8 shadow-lg card-hover">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+              <!-- Avatar with swimming style illustration -->
+              <div class="w-32 h-32 rounded-full bg-gradient-to-br from-amber-200 to-amber-400 flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                  <!-- Stylized swimmer icon -->
+                  <circle cx="40" cy="30" r="12" fill="#4A3728"/>
+                  <ellipse cx="40" cy="55" rx="20" ry="12" fill="#C9A227"/>
+                  <path d="M20 50 Q10 45 5 55" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M60 50 Q70 45 75 55" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="36" cy="28" r="2" fill="#FDF8F3"/>
+                  <circle cx="44" cy="28" r="2" fill="#FDF8F3"/>
+                  <path d="M36 34 Q40 38 44 34" stroke="#FDF8F3" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <div class="text-center sm:text-left">
+                <h3 class="font-display text-2xl font-bold mb-2">Keyla Meilana</h3>
+                <p class="text-gold font-medium mb-2">Atlet Renang Nasional</p>
+                <div class="flex items-center justify-center sm:justify-start gap-2 text-sm opacity-70">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>Subang, Indonesia</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="leading-relaxed opacity-80 mb-6">
+              Saya Keyla Meilana, seorang atlet renang yang telah berhasil meraih juara umum nasional. 
+              Dalam berenang, saya mengutamakan gaya bebas dan punggung.
+            </p>
+            
+            <!-- Swimming Styles Illustration -->
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-primary rounded-xl p-4 text-center">
+                <svg class="w-12 h-12 mx-auto mb-2 text-gold" viewBox="0 0 48 48" fill="none">
+                  <!-- Freestyle icon -->
+                  <circle cx="36" cy="20" r="6" fill="currentColor"/>
+                  <path d="M30 24 L10 28 M30 24 L18 35" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M8 32 Q24 28 40 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                </svg>
+                <p class="font-medium text-sm">Gaya Bebas</p>
+              </div>
+              <div class="bg-primary rounded-xl p-4 text-center">
+                <svg class="w-12 h-12 mx-auto mb-2 text-gold" viewBox="0 0 48 48" fill="none">
+                  <!-- Backstroke icon -->
+                  <circle cx="12" cy="24" r="6" fill="currentColor"/>
+                  <path d="M18 24 L38 20 M18 28 L30 36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M8 16 Q24 12 40 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                </svg>
+                <p class="font-medium text-sm">Gaya Punggung</p>
+              </div>
+            </div>
+            
+            <!-- Download CV Button -->
+            <button id="downloadCV" class="w-full py-3 px-6 bg-gold text-white font-medium rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Unduh CV (PDF)
+            </button>
+          </div>
+        </div>
+        
+        <!-- CV Details -->
+        <div class="space-y-6">
+          <!-- Pendidikan -->
+          <div class="bg-secondary rounded-2xl p-6 shadow-lg card-hover scroll-animate">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold">Pendidikan</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium">2014–2020</p>
+                  <p class="opacity-70">SDN Langensari</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium">2020–2023</p>
+                  <p class="opacity-70">SMPN 1 Subang</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+                <div>
+                  <p class="font-medium">2023–sekarang</p>
+                  <p class="opacity-70">SMAN 1 Subang</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Pengalaman -->
+          <div class="bg-secondary rounded-2xl p-6 shadow-lg card-hover scroll-animate">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold">Pengalaman</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+                <p class="opacity-80">Mengikuti Ekstrakurikuler Himpunan Pelajar Pecinta Alam Wanaputera SMAN 1 Subang (2024–2025)</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-gold mt-2 flex-shrink-0"></span>
+                <p class="opacity-80">Peserta Festival Akuatik Indonesia (FAI) Tahun 2023</p>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Kegemaran -->
+          <div class="bg-secondary rounded-2xl p-6 shadow-lg card-hover scroll-animate">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold">Kegemaran</h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-gold flex-shrink-0"></span>
+              <p class="opacity-80">Mendengar musik</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 bg-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-animate">
+        <p class="text-gold font-medium tracking-widest uppercase mb-4">Kemampuan</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Tingkat Kemampuan</h2>
+        <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+      </div>
+      
+      <div class="max-w-2xl mx-auto space-y-8">
+        <!-- Berenang -->
+        <div class="scroll-animate">
+          <div class="flex justify-between items-center mb-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🏊</span>
+              <span class="font-display text-lg font-bold">Berenang</span>
+            </div>
+            <span class="font-bold text-gold">90%</span>
+          </div>
+          <div class="h-4 bg-primary rounded-full overflow-hidden">
+            <div class="skill-bar" data-width="90" style="width: 0%;"></div>
+          </div>
+        </div>
+        
+        <!-- Menyanyi -->
+        <div class="scroll-animate" style="animation-delay: 0.2s;">
+          <div class="flex justify-between items-center mb-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🎤</span>
+              <span class="font-display text-lg font-bold">Menyanyi</span>
+            </div>
+            <span class="font-bold text-gold">85%</span>
+          </div>
+          <div class="h-4 bg-primary rounded-full overflow-hidden">
+            <div class="skill-bar" data-width="85" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 bg-primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 scroll-animate">
+        <p class="text-gold font-medium tracking-widest uppercase mb-4">Portofolio</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Kejuaraan</h2>
+        <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+      </div>
+      
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12 scroll-animate">
+        <button class="filter-btn active px-6 py-2 rounded-full border-2 border-gold font-medium transition-all bg-gold text-white" data-filter="all">
+          Semua
+        </button>
+        <button class="filter-btn px-6 py-2 rounded-full border-2 border-gold text-gold font-medium transition-all hover:bg-gold hover:text-white" data-filter="nasional">
+          Nasional
+        </button>
+        <button class="filter-btn px-6 py-2 rounded-full border-2 border-gold text-gold font-medium transition-all hover:bg-gold hover:text-white" data-filter="internasional">
+          Internasional
+        </button>
+      </div>
+      
+      <!-- Portfolio Grid -->
+      <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- FAI 2023 -->
+        <div class="portfolio-item scroll-animate" data-category="nasional">
+          <div class="bg-secondary rounded-2xl overflow-hidden shadow-lg card-hover">
+            <!-- Image placeholder with swimming illustration -->
+            <div class="relative h-48 bg-gradient-to-br from-blue-400 to-cyan-300 flex items-center justify-center">
+              <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+                <!-- Stadium outline -->
+                <rect x="10" y="30" width="100" height="50" rx="5" fill="#1E40AF" opacity="0.3"/>
+                <rect x="15" y="35" width="90" height="40" rx="3" fill="#3B82F6" opacity="0.5"/>
+                <!-- Lane lines -->
+                <line x1="20" y1="45" x2="100" y2="45" stroke="#FFF" stroke-width="1" opacity="0.5"/>
+                <line x1="20" y1="55" x2="100" y2="55" stroke="#FFF" stroke-width="1" opacity="0.5"/>
+                <line x1="20" y1="65" x2="100" y2="65" stroke="#FFF" stroke-width="1" opacity="0.5"/>
+                <!-- Swimmer -->
+                <circle cx="60" cy="55" r="6" fill="#C9A227"/>
+                <path d="M54 55 L40 52 M66 55 L80 52" stroke="#C9A227" stroke-width="3" stroke-linecap="round"/>
+                <!-- Text -->
+                <text x="60" y="20" text-anchor="middle" fill="#FFF" font-size="10" font-weight="bold">FAI 2023</text>
+              </svg>
+              <div class="absolute top-4 right-4 px-3 py-1 bg-gold text-white text-xs font-bold rounded-full">
+                Nasional
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-bold mb-2">Festival Aquatik Indonesia 2023</h3>
+              <p class="text-sm opacity-70 mb-4">
+                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Stadion Aquatik GBK Jakarta
+              </p>
+              <p class="text-sm opacity-70 mb-4">
+                <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                10-18 Juni 2023
+              </p>
+              <button class="video-popup-btn w-full py-2 px-4 border-2 border-gold text-gold rounded-full hover:bg-gold hover:text-white transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                </svg>
+                Lihat Video
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Empty state for international -->
+        <div class="portfolio-item hidden scroll-animate" data-category="internasional">
+          <div class="bg-secondary rounded-2xl p-8 shadow-lg text-center h-full flex flex-col items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold mb-2">Segera Hadir</h3>
+            <p class="text-sm opacity-70">Kejuaraan internasional akan ditampilkan di sini</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 scroll-animate">
+        <p class="text-gold font-medium tracking-widest uppercase mb-4">Kontak</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Hubungi Saya</h2>
+        <div class="w-24 h-1 bg-gold mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div class="scroll-animate">
+          <div class="bg-primary rounded-2xl p-8">
+            <h3 class="font-display text-2xl font-bold mb-6">Mari Terhubung</h3>
+            <p class="opacity-80 mb-8">
+              Jangan ragu untuk menghubungi saya melalui email atau media sosial. 
+              Saya senang dapat berdiskusi tentang renang dan berbagi pengalaman.
+            </p>
+            
+            <div class="space-y-6">
+              <a href="mailto:keylameilana05@gmail.com" class="flex items-center gap-4 p-4 bg-secondary rounded-xl hover:shadow-md transition-shadow group">
+                <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center group-hover:bg-gold/30 transition-colors">
+                  <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-medium">Email</p>
+                  <p class="text-sm opacity-70">keylameilana05@gmail.com</p>
+                </div>
+              </a>
+              
+              <a href="https://instagram.com/keylalan_" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-secondary rounded-xl hover:shadow-md transition-shadow group">
+                <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center group-hover:bg-gold/30 transition-colors">
+                  <svg class="w-6 h-6 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-medium">Instagram</p>
+                  <p class="text-sm opacity-70">@keylalan_</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="scroll-animate">
+          <form id="contactForm" class="bg-primary rounded-2xl p-8">
+            <h3 class="font-display text-2xl font-bold mb-6">Kirim Pesan</h3>
+            
+            <div class="space-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                <input type="text" id="name" name="name" required
+                  class="w-full px-4 py-3 bg-secondary rounded-xl border-2 border-transparent focus:border-gold focus:outline-none transition-colors"
+                  placeholder="Masukkan nama Anda">
+              </div>
+              
+              <div>
+                <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                <input type="email" id="email" name="email" required
+                  class="w-full px-4 py-3 bg-secondary rounded-xl border-2 border-transparent focus:border-gold focus:outline-none transition-colors"
+                  placeholder="nama@email.com">
+              </div>
+              
+              <div>
+                <label for="subject" class="block text-sm font-medium mb-2">Subjek</label>
+                <input type="text" id="subject" name="subject" required
+                  class="w-full px-4 py-3 bg-secondary rounded-xl border-2 border-transparent focus:border-gold focus:outline-none transition-colors"
+                  placeholder="Subjek pesan">
+              </div>
+              
+              <div>
+                <label for="message" class="block text-sm font-medium mb-2">Pesan</label>
+                <textarea id="message" name="message" rows="4" required
+                  class="w-full px-4 py-3 bg-secondary rounded-xl border-2 border-transparent focus:border-gold focus:outline-none transition-colors resize-none"
+                  placeholder="Tulis pesan Anda..."></textarea>
+              </div>
+              
+              <button type="submit" class="w-full py-3 px-6 bg-gold text-white font-medium rounded-full hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+                Kirim Pesan
+              </button>
+            </div>
+            
+            <!-- Success Message -->
+            <div id="formSuccess" class="hidden mt-4 p-4 bg-green-100 text-green-800 rounded-xl text-center">
+              <svg class="w-6 h-6 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              Pesan berhasil dikirim!
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="py-12 bg-primary border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <!-- Logo -->
+        <a href="#home" class="inline-flex items-center gap-2 font-display text-2xl font-bold text-gold mb-6">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 18C10 14 14 12 16 12C18 12 22 14 24 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="14" r="2" fill="currentColor"/>
+            <circle cx="20" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          Keyla Meilana
+        </a>
+        
+        <!-- Quote -->
+        <p class="font-display text-lg italic text-gold mb-6">"Tetap tenang dan fokus."</p>
+        
+        <!-- Social Links -->
+        <div class="flex justify-center gap-4 mb-8">
+          <a href="mailto:keylameilana05@gmail.com" class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold hover:text-white transition-all" aria-label="Email">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com/keylalan_" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold hover:text-white transition-all" aria-label="Instagram">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Copyright -->
+        <p id="footerText" class="text-sm opacity-70">© 2025 Keyla Meilana. Semua hak dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Chatbot Widget -->
+  <div class="chatbot-bubble">
+    <button id="chatbotToggle" class="w-14 h-14 rounded-full bg-gold text-white shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center animate-pulse-gold" aria-label="Open chat">
+      <svg id="chatIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+      </svg>
+      <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    
+    <!-- Chatbot Window -->
+    <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-secondary rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-gold p-4 text-white">
+        <h3 class="font-display font-bold">Chat dengan Keyla</h3>
+        <p class="text-sm opacity-80">Biasanya membalas dalam beberapa menit</p>
+      </div>
+      
+      <div id="chatMessages" class="h-64 overflow-y-auto p-4 space-y-4">
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
+            <span class="text-white text-xs font-bold">KM</span>
+          </div>
+          <div class="bg-primary rounded-lg rounded-tl-none p-3 max-w-xs">
+            <p class="text-sm">Halo! 👋 Selamat datang di website saya. Ada yang bisa saya bantu?</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-4 border-t border-gold/20">
+        <form id="chatForm" class="flex gap-2">
+          <label for="chatInput" class="sr-only">Ketik pesan Anda</label>
+          <input type="text" id="chatInput" name="chatInput"
+            class="flex-1 px-4 py-2 bg-primary rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+            placeholder="Ketik pesan...">
+          <button type="submit" class="w-10 h-10 rounded-full bg-gold text-white flex items-center justify-center hover:opacity-90 transition-opacity" aria-label="Send message">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Video Popup Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="bg-secondary rounded-2xl max-w-3xl w-full overflow-hidden">
+      <div class="flex justify-between items-center p-4 border-b border-gold/20">
+        <h3 class="font-display font-bold">Festival Aquatik Indonesia 2023</h3>
+        <button id="closeVideoModal" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center" aria-label="Close video">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="aspect-video bg-black flex items-center justify-center">
+        <div class="text-center text-white p-8">
+          <svg class="w-16 h-16 mx-auto mb-4 text-gold" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+          </svg>
+          <p class="font-display text-xl mb-2">Video Segera Hadir</p>
+          <p class="text-sm opacity-70">Dokumentasi kejuaraan sedang dalam proses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Festival Aquatik Indonesia',
+      profile_name: 'Keyla Meilana',
+      footer_text: '© 2025 Keyla Meilana. Semua hak dilindungi.',
+      background_color: '#FDF8F3',
+      surface_color: '#FFFFFF',
+      text_color: '#4A3728',
+      primary_action_color: '#C9A227',
+      secondary_action_color: '#8B6914',
+      font_family: 'Lora',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => {
+                cfg.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                cfg.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => {
+                cfg.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                cfg.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                cfg.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (value) => {
+              cfg.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || defaultConfig.font_size,
+            set: (value) => {
+              cfg.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+          ['profile_name', cfg.profile_name || defaultConfig.profile_name],
+          ['footer_text', cfg.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      // Apply colors
+      const root = document.documentElement;
+      root.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+      root.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+      root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      root.style.setProperty('--accent-gold', config.primary_action_color || defaultConfig.primary_action_color);
+      root.style.setProperty('--accent-warm', config.secondary_action_color || defaultConfig.secondary_action_color);
+
+      // Apply fonts
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${fontFamily}, 'Lora', serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+
+      // Apply text content
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        const title = config.hero_title || defaultConfig.hero_title;
+        const parts = title.split(' ');
+        if (parts.length > 1) {
+          heroTitle.innerHTML = `${parts.slice(0, -1).join(' ')}<br/><span class="text-gold">${parts[parts.length - 1]}</span>`;
+        } else {
+          heroTitle.innerHTML = `<span class="text-gold">${title}</span>`;
+        }
+      }
+
+      const profileName = document.getElementById('profileName');
+      if (profileName) {
+        profileName.textContent = config.profile_name || defaultConfig.profile_name;
+      }
+
+      const footerText = document.getElementById('footerText');
+      if (footerText) {
+        footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      }
+    }
+
+    // Dark Mode Toggle
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const html = document.documentElement;
+
+    function toggleDarkMode() {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+      localStorage.setItem('darkMode', isDark ? 'dark' : 'light');
+    }
+
+    darkModeToggle.addEventListener('click', toggleDarkMode);
+    darkModeToggleMobile.addEventListener('click', toggleDarkMode);
+
+    // Check for saved preference
+    if (localStorage.getItem('darkMode') === 'dark') {
+      html.classList.add('dark');
+      sunIcon.classList.remove('hidden');
+      moonIcon.classList.add('hidden');
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openMobileMenu() {
+      mobileSidebar.classList.add('open');
+      sidebarOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileSidebar.classList.remove('open');
+      sidebarOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+    closeSidebar.addEventListener('click', closeMobileMenu);
+    sidebarOverlay.addEventListener('click', closeMobileMenu);
+
+    // Close mobile menu when clicking a link
+    mobileSidebar.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Scroll Animation
+    const scrollElements = document.querySelectorAll('.scroll-animate');
+    const skillBars = document.querySelectorAll('.skill-bar');
+
+    const elementInView = (el, offset = 100) => {
+      const elementTop = el.getBoundingClientRect().top;
+      return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+    };
+
+    const displayScrollElement = (element) => {
+      element.classList.add('visible');
+    };
+
+    const animateSkillBars = () => {
+      skillBars.forEach(bar => {
+        if (elementInView(bar, 50)) {
+          const width = bar.dataset.width;
+          bar.style.width = `${width}%`;
+        }
+      });
+    };
+
+    const handleScrollAnimation = () => {
+      scrollElements.forEach((el) => {
+        if (elementInView(el)) {
+          displayScrollElement(el);
+        }
+      });
+      animateSkillBars();
+    };
+
+    window.addEventListener('scroll', handleScrollAnimation);
+    handleScrollAnimation(); // Initial check
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter-number[data-target]');
+    let countersAnimated = false;
+
+    const animateCounters = () => {
+      if (countersAnimated) return;
+      
+      counters.forEach(counter => {
+        if (elementInView(counter)) {
+          countersAnimated = true;
+          const target = parseInt(counter.dataset.target);
+          let count = 0;
+          const increment = target / 50;
+          
+          const updateCounter = () => {
+            count += increment;
+            if (count < target) {
+              counter.textContent = Math.ceil(count);
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target;
+            }
+          };
+          
+          updateCounter();
+        }
+      });
+    };
+
+    window.addEventListener('scroll', animateCounters);
+    animateCounters(); // Initial check
+
+    // Portfolio Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update active button
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-gold', 'text-white');
+          b.classList.add('text-gold');
+        });
+        btn.classList.add('active', 'bg-gold', 'text-white');
+        btn.classList.remove('text-gold');
+
+        // Filter items
+        portfolioItems.forEach(item => {
+          const category = item.dataset.category;
+          if (filter === 'all' || category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Simulate form submission
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+      
+      setTimeout(() => {
+        formSuccess.classList.remove('hidden');
+        contactForm.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> Kirim Pesan';
+        
+        setTimeout(() => {
+          formSuccess.classList.add('hidden');
+        }, 5000);
+      }, 1500);
+    });
+
+    // Chatbot
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatIcon = document.getElementById('chatIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    chatbotToggle.addEventListener('click', () => {
+      chatWindow.classList.toggle('hidden');
+      chatWindow.classList.toggle('flex');
+      chatIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    const botResponses = [
+      'Terima kasih atas pesannya! Saya akan segera membalas.',
+      'Halo! Ada yang bisa saya bantu tentang renang?',
+      'Senang bisa berbincang dengan Anda! 😊',
+      'Terima kasih telah menghubungi saya!',
+      'Saya sangat senang berbagi pengalaman renang saya.'
+    ];
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      // Add user message
+      const userMsg = document.createElement('div');
+      userMsg.className = 'flex gap-3 justify-end';
+      userMsg.innerHTML = `
+        <div class="bg-gold text-white rounded-lg rounded-tr-none p-3 max-w-xs">
+          <p class="text-sm">${message}</p>
+        </div>
+      `;
+      chatMessages.appendChild(userMsg);
+      chatInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Bot response
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'flex gap-3';
+        const randomResponse = botResponses[Math.floor(Math.random() * botResponses.length)];
+        botMsg.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-gold flex items-center justify-center flex-shrink-0">
+            <span class="text-white text-xs font-bold">KM</span>
+          </div>
+          <div class="bg-primary rounded-lg rounded-tl-none p-3 max-w-xs">
+            <p class="text-sm">${randomResponse}</p>
+          </div>
+        `;
+        chatMessages.appendChild(botMsg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 1000);
+    });
+
+    // Video Modal
+    const videoPopupBtns = document.querySelectorAll('.video-popup-btn');
+    const videoModal = document.getElementById('videoModal');
+    const closeVideoModal = document.getElementById('closeVideoModal');
+
+    videoPopupBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeVideoModal.addEventListener('click', () => {
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    });
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Download CV
+    const downloadCV = document.getElementById('downloadCV');
+    downloadCV.addEventListener('click', () => {
+      // Create CV content
+      const cvContent = `
+CURRICULUM VITAE
+
+KEYLA MEILANA
+Atlet Renang Nasional
+
+=====================================
+
+TENTANG SAYA
+Saya Keyla Meilana, seorang atlet renang yang telah berhasil meraih juara umum nasional. Dalam renang, saya mengutamakan gaya bebas dan punggung.
+
+=====================================
+
+PENDIDIKAN
+• 2014–2020 – SDN Langensari
+• 2020–2023 – SMPN 1 Subang
+• 2023–sekarang – SMAN 1 Subang
+
+=====================================
+
+PENGALAMAN
+• Mengikuti Ekstrakurikuler Himpunan Pelajar Pecinta Alam Wanaputera SMAN 1 Subang (2024–2025)
+• Peserta Festival Akuatik Indonesia (FAI) Tahun 2023
+
+=====================================
+
+KEGEMARAN
+• Mendengar musik
+
+=====================================
+
+KEMAMPUAN
+• Berenang: 90%
+• Menyanyi: 85%
+
+=====================================
+
+KONTAK
+Email: keylameilana05@gmail.com
+Instagram: @keylalan_
+
+=====================================
+
+© 2025 Keyla Meilana
+      `.trim();
+
+      // Create blob and download
+      const blob = new Blob([cvContent], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CV_Keyla_Meilana.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        navbar.classList.add('shadow-lg');
+      } else {
+        navbar.classList.remove('shadow-lg');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Initial config application
+    applyConfig();
+  </script>
+</body>
+</html>
